@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="710" viewBox="0 0 800 710" role="img" aria-labelledby="title desc">
+<title id="title">把公钥绑定到选中的新服务器</title>
+<desc id="desc">服务商控制台示意。进入实例 SSH 密钥页，粘贴本机生成的公钥，保存并绑定正确的实例。出现重装提示请停止。</desc>
+<style>
+ text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft Yahei",sans-serif;fill:#172f3d;font-size:22px}
+ .muted{font-size:18px;fill:#516477}.title{font-size:32px;font-weight:700}.step{font-size:23px;font-weight:700}.number{fill:white;font-size:20px;font-weight:700;text-anchor:middle}
+ .mono{font-family:monospace;font-size:20px;fill:#196a63}.button{fill:white;font-size:19px;font-weight:700;text-anchor:middle}
+</style>
+<rect width="800" height="710" fill="#f1f6f8"/>
+<text x="40" y="58" class="title">把公钥绑定到这台新机</text>
+<text x="40" y="94" class="muted">控制台示意图 · 各家按钮名称可能不同</text>
+<rect x="38" y="126" width="724" height="464" rx="18" fill="#fff" stroke="#cfdee5"/>
+<g fill="#126e63"><circle cx="86" cy="176" r="20"/><circle cx="86" cy="298" r="20"/><circle cx="86" cy="486" r="20"/></g>
+<g class="number"><text x="86" y="183" class="number">1</text><text x="86" y="305" class="number">2</text><text x="86" y="493" class="number">3</text></g>
+<text x="126" y="184" class="step">打开实例详情，核对 IP</text>
+<text x="126" y="226" class="muted">服务器　→　你的新机　→　SSH 密钥　→　添加公钥</text>
+<path d="M70 254 H730 M70 443 H730" stroke="#deeaee"/>
+<text x="126" y="306" class="step">粘贴 .pub 文件里的完整一行</text>
+<rect x="126" y="329" width="573" height="54" rx="7" fill="#eff9f7" stroke="#86c6bb"/>
+<text x="143" y="363" class="mono">ssh-ed25519  AAAA…  ezvps</text>
+<text x="126" y="415" class="muted">上面是格式示意，不能直接复制。不要选择私钥文件。</text>
+<text x="126" y="495" class="step">保存，再绑定到选中的实例</text>
+<text x="126" y="550" class="muted">再次核对机器名称及 IP</text>
+<rect x="521" y="516" width="178" height="48" rx="9" fill="#126e63"/>
+<text x="610" y="548" class="button">保存并绑定</text>
+<rect x="38" y="616" width="724" height="64" rx="12" fill="#fff3d9"/>
+<text x="62" y="656" style="fill:#824812;font-size:20px;font-weight:700">若页面要求重装、清盘或重启，请先停下，不要继续确认。</text>
+</svg>
