@@ -1,0 +1,1 @@
+vless://00000000-0000-4000-8000-000000000000@192.0.2.42:443?encryption=none&security=reality&type=tcp&sni=example.org&fp=chrome&pbk=AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA&sid=0123456789abcdef&flow=xtls-rprx-vision#EzVps-443

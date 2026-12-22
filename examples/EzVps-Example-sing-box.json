@@ -1,0 +1,1000 @@
+{
+  "log": {
+    "level": "warn"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "listen_port": 7897
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "vless",
+      "tag": "proxy",
+      "server": "192.0.2.42",
+      "server_port": 443,
+      "uuid": "00000000-0000-4000-8000-000000000000",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "example.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA",
+          "short_id": "0123456789abcdef"
+        }
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": [
+          "192.0.2.42/32",
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "100.64.0.0/10",
+          "169.254.0.0/16",
+          "224.0.0.0/4",
+          "255.255.255.255/32",
+          "::1/128",
+          "fc00::/7",
+          "fe80::/10",
+          "ff00::/8"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "localhost"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "local",
+          "lan"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "captive.apple.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "api.ipify.org"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain": [
+          "googleads.g.doubleclick.net",
+          "securepubads.g.doubleclick.net"
+        ],
+        "action": "reject"
+      },
+      {
+        "domain_suffix": [
+          "googlesyndication.com",
+          "adnxs.com",
+          "rubiconproject.com",
+          "pubmatic.com",
+          "openx.net",
+          "casalemedia.com",
+          "adsrvr.org",
+          "adform.net",
+          "bidswitch.net",
+          "adcolony.com",
+          "unityads.unity3d.com"
+        ],
+        "action": "reject"
+      },
+      {
+        "domain": [
+          "adservice.google.com"
+        ],
+        "action": "reject"
+      },
+      {
+        "domain_suffix": [
+          "adroll.com"
+        ],
+        "action": "reject"
+      },
+      {
+        "domain_suffix": [
+          "abuseipdb.com",
+          "americanexpress.com",
+          "anthropic.com",
+          "bankofamerica.com",
+          "braintreegateway.com",
+          "braintreepayments.com",
+          "browserleaks.com",
+          "capitalone.com",
+          "cdninstagram.com",
+          "chase.com",
+          "citi.com",
+          "citibank.com",
+          "claude.ai",
+          "claude.com",
+          "claudeusercontent.com",
+          "cleanip.io",
+          "discover.com",
+          "dnsleaktest.com",
+          "facebook.com",
+          "facebookmail.com",
+          "facebook.net",
+          "fb.com",
+          "fb.watch",
+          "fbcdn.net",
+          "fbsbx.com",
+          "instagram.com",
+          "ip-api.com",
+          "ip.check.place",
+          "ip.net.coffee",
+          "ip.sb",
+          "ip.skk.moe",
+          "ip2location.com",
+          "ipapi.co",
+          "ipapi.is",
+          "ipcheck.ing",
+          "ipdata.co",
+          "iphey.com",
+          "ipinfo.io",
+          "ipleak.net",
+          "iplense.cc",
+          "ipnet.coffee",
+          "ippure.com",
+          "ipqualityscore.com",
+          "ipsuper.com",
+          "ipure.dev",
+          "ipwho.is",
+          "link.com",
+          "m.me",
+          "messenger.com",
+          "paypal.com",
+          "paypalobjects.com",
+          "ping0.cc",
+          "scamalytics.com",
+          "stripe.com",
+          "stripe.network",
+          "stripeassets.com",
+          "threads.com",
+          "threads.net",
+          "usbank.com",
+          "wellsfargo.com",
+          "whoer.com",
+          "whoer.net",
+          "ifconfig.me"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain": [
+          "dns.google",
+          "cloudflare-dns.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "challenges.cloudflare.com",
+          "chatgpt.com",
+          "gemini.google.com",
+          "ai.google.dev",
+          "apple-relay.akamaized.net",
+          "apple-relay.apple.com",
+          "apple-relay.cloudflare.com",
+          "apple-relay.fastly-edge.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain": [
+          "copilot.microsoft.com",
+          "copilot.bing.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "apple-relay.mask.apple-dns.net"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "baidu.com",
+          "baidubcr.com",
+          "bdstatic.com",
+          "yunjiasu-cdn.net",
+          "taobao.com",
+          "alicdn.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "blzddist1-a.akamaihd.net"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "cdn.angruo.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain": [
+          "download.jetbrains.com",
+          "file-igamecj.akamaized.net",
+          "images-cn.ssl-images-amazon.com",
+          "officecdn-microsoft-com.akamaized.net"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "126.net",
+          "127.net",
+          "163.com",
+          "163yun.com",
+          "21cn.com",
+          "360buyimg.com",
+          "360in.com",
+          "abchina.com",
+          "accuweather.com",
+          "acgvideo.com",
+          "acm.org",
+          "acs.org",
+          "aip.org",
+          "air-matters.com",
+          "air-matters.io",
+          "aixifan.com",
+          "alibaba.com",
+          "alikunlun.com",
+          "alipay.com",
+          "amap.com",
+          "amd.com",
+          "ams.org",
+          "annualreviews.org",
+          "aps.org",
+          "ascelibrary.org",
+          "asm.org",
+          "asme.org",
+          "astm.org",
+          "autonavi.com",
+          "b612.net"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "battle.net"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "bdatu.com",
+          "beitaichufang.com",
+          "biliapi.com",
+          "biliapi.net",
+          "bilibili.com",
+          "bilibili.tv",
+          "bjango.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "blizzard.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "bmj.com",
+          "booking.com",
+          "bstatic.com",
+          "cailianpress.com",
+          "cambridge.org",
+          "camera360.com",
+          "cas.org",
+          "ccgslb.com",
+          "ccgslb.net",
+          "cctv.com",
+          "cctvpic.com",
+          "chinanetcenter.com",
+          "chinaso.com",
+          "chuimg.com",
+          "chunyu.mobi",
+          "chushou.tv",
+          "clarivate.com",
+          "cmbchina.com",
+          "cmbimg.com",
+          "cn",
+          "ctrip.com",
+          "czybjz.com",
+          "dfcfw.com",
+          "didialift.com",
+          "didiglobal.com",
+          "dingtalk.com",
+          "docschina.org",
+          "douban.com",
+          "doubanio.com",
+          "douyu.com",
+          "duokan.com",
+          "dxycdn.com",
+          "eastmoney.com",
+          "ebscohost.com",
+          "emerald.com",
+          "engineeringvillage.com",
+          "eudic.net",
+          "feiliao.com",
+          "feng.com",
+          "fengkongcloud.com",
+          "fjhps.com",
+          "frdic.com",
+          "futu5.com",
+          "futunn.com",
+          "gandi.net",
+          "geilicdn.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "getpricetag.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "gifshow.com",
+          "gtimg.com",
+          "hdslb.com",
+          "hicloud.com",
+          "hitv.com",
+          "hongxiu.com",
+          "hostbuf.com",
+          "huxiucdn.com",
+          "huya.com",
+          "icevirtuallibrary.com",
+          "iciba.com",
+          "idqqimg.com",
+          "ieee.org",
+          "iesdouyin.com",
+          "igamecj.com",
+          "imf.org",
+          "infinitynewtab.com",
+          "iop.org",
+          "ip-cdn.com",
+          "ip.la",
+          "ipip.net",
+          "ipv6-test.com",
+          "iqiyi.com",
+          "iqiyipic.com",
+          "ithome.com",
+          "jamanetwork.com",
+          "java.com",
+          "jd.com",
+          "jd.hk",
+          "jdpay.com",
+          "jhu.edu",
+          "jidian.im",
+          "jstor.org",
+          "jstucdn.com",
+          "kaiyanapp.com",
+          "karger.com",
+          "kaspersky-labs.com",
+          "keepcdn.com",
+          "ksosoft.com",
+          "libguides.com",
+          "livechina.com",
+          "lofter.com",
+          "loli.net",
+          "luojilab.com",
+          "maoyan.com",
+          "maoyun.tv",
+          "meipai.com",
+          "meitu.com",
+          "bilivideo.com",
+          "biliimg.com",
+          "biligame.com",
+          "pddpic.com",
+          "pinduoduo.net",
+          "douyincdn.com",
+          "douyinpic.com",
+          "douyinvod.com",
+          "byteimg.com",
+          "ixigua.com",
+          "xiaohongshu.net",
+          "jdcloud.com",
+          "jdl.com",
+          "aliyun.com",
+          "aliyuncs.com",
+          "tencent-cloud.com",
+          "qcloud.com",
+          "weixinbridge.com",
+          "dianping.com",
+          "dpfile.com",
+          "douyin.com",
+          "pinduoduo.com",
+          "meituan.com",
+          "meituan.net",
+          "meitudata.com",
+          "meitustat.com",
+          "meixincdn.com",
+          "mgtv.com",
+          "mi-img.com",
+          "microsoft.com",
+          "miui.com",
+          "miwifi.com",
+          "mobike.com",
+          "moke.com",
+          "mpg.de",
+          "msecnd.net",
+          "mubu.com",
+          "mxhichina.com",
+          "myapp.com",
+          "myilibrary.com",
+          "myqcloud.com",
+          "myzaker.com",
+          "nature.com",
+          "netease.com",
+          "netspeedtestmaster.com",
+          "nim-lang-cn.org",
+          "nvidia.com",
+          "oecd-ilibrary.org",
+          "office365.com",
+          "oracle.com",
+          "osapublishing.org",
+          "oup.com",
+          "outlook.com",
+          "ovid.com",
+          "oxfordartonline.com",
+          "oxfordbibliographies.com",
+          "oxfordmusiconline.com",
+          "pnas.org",
+          "proquest.com",
+          "pstatp.com",
+          "qdaily.com",
+          "qhimg.com",
+          "qhres.com",
+          "qidian.com",
+          "qq.com",
+          "wechat.com",
+          "dns.pub"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "dns.alidns.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "doh.pub",
+          "qyer.com",
+          "qyerstatic.com",
+          "ronghub.com",
+          "rsc.org",
+          "ruguoapp.com",
+          "s-microsoft.com",
+          "s-reader.com",
+          "sagepub.com",
+          "sankuai.com",
+          "sciencedirect.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "sciencemag.org"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "scomper.me",
+          "scopus.com",
+          "seafile.com",
+          "servicewechat.com",
+          "siam.org",
+          "sina.com",
+          "sm.ms",
+          "smzdm.com",
+          "snapdrop.net",
+          "snssdk.com",
+          "sogo.com",
+          "sogou.com",
+          "sogoucdn.com",
+          "sohu-inc.com",
+          "sohu.com",
+          "sohucs.com",
+          "soku.com",
+          "spiedigitallibrary.org",
+          "springer.com",
+          "springerlink.com",
+          "sspai.com",
+          "staticdn.net",
+          "steam-chat.com",
+          "steamcdn-a.akamaihd.net",
+          "steamcontent.com",
+          "steamgames.com",
+          "steampowered.com",
+          "steamstat.us",
+          "steamstatic.com",
+          "steamusercontent.com",
+          "takungpao.com",
+          "tandfonline.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "teamviewer.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "tencent-cloud.net",
+          "tencent.com",
+          "tenpay.com",
+          "test-ipv6.com",
+          "tianyancha.com",
+          "tmall.com",
+          "tmall.hk",
+          "toutiao.com",
+          "udache.com",
+          "udacity.com",
+          "un.org",
+          "uni-bielefeld.de",
+          "uning.com",
+          "v-56.com",
+          "visualstudio.com",
+          "vmware.com",
+          "wangsu.com",
+          "weather.com",
+          "webofknowledge.com",
+          "weibo.com",
+          "weibocdn.com",
+          "weico.cc",
+          "weidian.com",
+          "westlaw.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "whatismyip.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "wiley.com",
+          "windows.com",
+          "windowsupdate.com",
+          "worldbank.org",
+          "worldscientific.com",
+          "xiachufang.com",
+          "xiaomi.com",
+          "xiaohongshu.com",
+          "xhscdn.com",
+          "ximalaya.com",
+          "xinhuanet.com",
+          "xmcdn.com",
+          "yangkeduo.com",
+          "ydstatic.com",
+          "youku.com",
+          "zhihu.com",
+          "zhimg.com",
+          "manmanbuy.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain": [
+          "www-cdn.icloud.com.akadns.net"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "aaplimg.com",
+          "apple-cloudkit.com",
+          "apple.co",
+          "apple.com",
+          "apple.news",
+          "apple.com.cn",
+          "appstore.com",
+          "cdn-apple.com",
+          "crashlytics.com",
+          "icloud-content.com",
+          "icloud.com",
+          "icloud.com.cn",
+          "me.com",
+          "mzstatic.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "v2ex.com",
+          "scdn.co",
+          "line.naver.jp",
+          "line.me",
+          "line-apps.com",
+          "line-cdn.net",
+          "line-scdn.net"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_keyword": [
+          "blogspot",
+          "google"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "abc.xyz",
+          "goog",
+          "admin.recaptcha.net",
+          "ampproject.org",
+          "android.com",
+          "androidify.com",
+          "appspot.com",
+          "autodraw.com",
+          "blogger.com",
+          "capitalg.com",
+          "certificate-transparency.org",
+          "chrome.com",
+          "chromeexperiments.com",
+          "chromestatus.com",
+          "chromium.org",
+          "creativelab5.com",
+          "debug.com",
+          "deepmind.com",
+          "dialogflow.com",
+          "firebaseio.com",
+          "getmdl.io",
+          "getoutline.org",
+          "ggpht.com",
+          "gmail.com",
+          "gmodules.com",
+          "godoc.org",
+          "golang.org",
+          "gstatic.com",
+          "gv.com",
+          "gvt0.com",
+          "gvt1.com",
+          "gvt3.com",
+          "gwtproject.org",
+          "itasoftware.com",
+          "madewithcode.com",
+          "material.io",
+          "polymer-project.org",
+          "recaptcha.net",
+          "shattered.io",
+          "synergyse.com",
+          "telephony.goog",
+          "tensorflow.org",
+          "tfhub.dev",
+          "waveprotocol.org",
+          "waymo.com",
+          "webmproject.org",
+          "webrtc.org",
+          "whatbrowser.org",
+          "widevine.com",
+          "xn--ngstr-lra8j.com",
+          "youtu.be",
+          "yt.be",
+          "ytimg.com",
+          "clubhouseapi.com",
+          "clubhouse.pubnub.com",
+          "joinclubhouse.com",
+          "ap3.agora.io"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_keyword": [
+          "facebook",
+          "youtube",
+          "twitter",
+          "instagram"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "instagr.am"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_keyword": [
+          "gmail",
+          "pixiv"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "meta.com",
+          "twimg.com",
+          "x.com",
+          "t.co",
+          "whatsapp.net",
+          "whatsapp.com",
+          "snapchat.com",
+          "angularjs.org",
+          "amazon.com",
+          "bitbucket.org",
+          "blog.com",
+          "blogcdn.com",
+          "blogsmithmedia.com",
+          "box.net",
+          "bloomberg.com",
+          "cloudflare.com",
+          "cocoapods.org",
+          "dribbble.com",
+          "dropbox.com",
+          "dropboxstatic.com",
+          "dropboxusercontent.com",
+          "docker.com",
+          "duckduckgo.com",
+          "digicert.com",
+          "dnsimple.com",
+          "engadget.com",
+          "fb.me",
+          "feedburner.com",
+          "flickr.com",
+          "github.com",
+          "github.io",
+          "githubusercontent.com",
+          "godaddy.com",
+          "gravatar.com",
+          "imageshack.us",
+          "imgur.com",
+          "jshint.com",
+          "linode.com",
+          "lithium.com",
+          "mobile01.com",
+          "modmyi.com",
+          "nytimes.com",
+          "name.com",
+          "openvpn.net",
+          "openwrt.org",
+          "pinboard.in",
+          "ssl-images-amazon.com",
+          "sstatic.net",
+          "stackoverflow.com",
+          "staticflickr.com",
+          "squarespace.com",
+          "symcd.com",
+          "symcb.com",
+          "symauth.com",
+          "ubnt.com",
+          "tumblr.com",
+          "twitch.tv",
+          "twitter.com",
+          "wikipedia.com",
+          "wikipedia.org",
+          "wikimedia.org",
+          "wordpress.com",
+          "wsj.com",
+          "wsj.net",
+          "wp.com",
+          "vimeo.com",
+          "tapbots.com",
+          "medium.com",
+          "fast.com",
+          "nflxvideo.net",
+          "linkedin.com",
+          "licdn.com",
+          "bing.com",
+          "zoom.us",
+          "soundcloud.com",
+          "sndcdn.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain": [
+          "api.statsig.com",
+          "browser-intake-datadoghq.com",
+          "chat.openai.com.cdn.cloudflare.net",
+          "o33249.ingest.sentry.io",
+          "openai-api.arkoselabs.com",
+          "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net",
+          "openaicomproductionae4b.blob.core.windows.net",
+          "production-openaicom-storage.azureedge.net",
+          "static.cloudflareinsights.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_keyword": [
+          "openaicom-api"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "algolia.net",
+          "auth0.com",
+          "cdn.cloudflare.net",
+          "chatgpt.livekit.cloud",
+          "client-api.arkoselabs.com",
+          "events.statsigapi.net",
+          "featuregates.org",
+          "host.livekit.cloud",
+          "identrust.com",
+          "intercom.io",
+          "intercomcdn.com",
+          "launchdarkly.com",
+          "oaistatic.com",
+          "oaiusercontent.com",
+          "observeit.net",
+          "openai.com",
+          "openaiapi-site.azureedge.net",
+          "openaicom.imgix.net",
+          "poe.com",
+          "segment.io",
+          "sentry.io",
+          "turn.livekit.cloud",
+          "t.me",
+          "tdesktop.com",
+          "telegra.ph",
+          "telegram.me",
+          "telegram.org",
+          "telesco.pe"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "ip_cidr": [
+          "91.108.4.0/22",
+          "91.108.8.0/22",
+          "91.108.12.0/22",
+          "91.108.16.0/22",
+          "91.108.56.0/22",
+          "109.239.140.0/24",
+          "149.154.160.0/20",
+          "2001:B28:F23D::/48",
+          "2001:B28:F23F::/48",
+          "2001:67C:4E8::/48"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "dnsleak.com",
+          "expressvpn.com",
+          "nordvpn.com",
+          "surfshark.com",
+          "perfect-privacy.com",
+          "browserleaks.net",
+          "browserleaks.org",
+          "vpnunlimited.com"
+        ],
+        "action": "route",
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "icbc.com.cn",
+          "ccb.com",
+          "boc.cn",
+          "bankcomm.com",
+          "psbc.com",
+          "cmbc.com.cn",
+          "spdb.com.cn",
+          "cebbank.com",
+          "pingan.com",
+          "ecitic.com",
+          "hxb.com.cn",
+          "cgbchina.com.cn",
+          "unionpay.com",
+          "95516.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "ip_cidr": [
+          "17.0.0.0/8",
+          "2620:149::/32",
+          "2403:300::/32",
+          "2A01:B740::/32"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": [
+          "cn"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      }
+    ],
+    "final": "proxy",
+    "rule_set": [
+      {
+        "tag": "cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/srs/cn.srs",
+        "update_interval": "1d"
+      }
+    ]
+  }
+}
