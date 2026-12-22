@@ -1,0 +1,5 @@
+# Preserve fixture, default policy and export bytes on Windows checkouts.
+policy/*.rules text eol=lf
+tests/fixtures/ufw/*.rules text eol=lf
+examples/* text eol=lf
+examples/*.png binary
